@@ -1,0 +1,23 @@
+.grid-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+
+  h2 {
+    margin: 0 0 10px 0;
+    color: #333;
+  }
+
+  .info {
+    margin: 0 0 15px 0;
+    color: #666;
+    font-size: 14px;
+  }
+
+  ag-grid-angular {
+    flex: 1;
+    width: 100%;
+  }
+}

@@ -1,0 +1,31 @@
+<div class="grid-container">
+  <h2>AG-Grid Server-Side Row Model POC</h2>
+  <p class="info">
+    Displaying {{ totalItems | number }} rows with server-side scrolling (blocks
+    of {{ cacheBlockSize }} rows)
+  </p>
+
+  <ag-grid-angular
+    class="ag-theme-alpine"
+    [rowModelType]="'serverSide'"
+    [columnDefs]="columnDefs"
+    [defaultColDef]="defaultColDef"
+    [serverSideDatasource]="serverSideDatasource"
+    [cacheBlockSize]="cacheBlockSize"
+    [maxBlocksInCache]="maxBlocksInCache"
+    [serverSideInitialRowCount]="serverSideInitialRowCount"
+    [statusBar]="statusBar"
+    [rowSelection]="'multiple'"
+    (gridReady)="onGridReady($event)"
+    (bodyScroll)="onBodyScroll($event)"
+  />
+
+  <app-pagination
+    [totalItems]="totalItems"
+    [rowsPerPage]="rowsPerPage"
+    [startRow]="visibleStartRow"
+    [endRow]="visibleEndRow"
+    [activePage]="activePage"
+    (pageChange)="onPageChange($event)"
+  />
+</div>

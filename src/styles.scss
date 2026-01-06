@@ -1,1 +1,63 @@
-/* You can add global styles to this file, and also import other style files */
+/* AG-Grid Enterprise Theme */
+@use "ag-grid-enterprise/styles/ag-grid.css";
+@use "ag-grid-enterprise/styles/ag-theme-alpine.css";
+
+/* Global Styles */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, sans-serif;
+}
+
+app-root {
+  display: block;
+  height: 100%;
+}
+
+app-data-grid {
+  display: block;
+  height: 100%;
+}
+
+/* Column borders */
+.ag-cell {
+  border-right: 1px solid #dde2eb;
+}
+
+.ag-header-cell {
+  border-right: 1px solid #dde2eb;
+}
+
+/* Full-width skeleton loading row styles */
+.ag-row.ag-row-loading {
+  background: #f8f8f8 !important;
+}
+
+/* ag-loading: flex:1 and red background */
+.ag-row.ag-row-loading .ag-loading {
+  flex: 1;
+
+  padding: 5px;
+}
+
+/* ag-loading-text: display none */
+.ag-row.ag-row-loading .ag-loading-icon {
+  display: none;
+}
+.ag-row.ag-row-loading .ag-loading-text {
+  flex: 1;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s infinite;
+}
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
